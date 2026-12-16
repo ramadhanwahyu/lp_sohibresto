@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sohib Resto — Aplikasi Kasir Restoran, Dapur, &amp; Laporan Penjualan Berbasis Web</title>
+  <meta name="description"
+    content="Kelola pesanan meja (open-bill &amp; bayar langsung), pantau antrean layar dapur, dan cek omzet harian langsung dari HP atau laptop. Coba gratis 1 bulan penuh.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sohibresto.web.id/">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Sohib Resto">
+  <meta property="og:url" content="https://sohibresto.web.id/">
+  <meta property="og:title" content="Sohib Resto — Kasir, Dapur, dan Laporan Penjualan dalam Satu Alur Sederhana">
+  <meta property="og:description"
+    content="Aplikasi kasir restoran berbasis web yang ringan untuk warung, kafe, dan restoran. Tanpa instal aplikasi dan tidak butuh alat kasir mahal. Coba gratis 1 bulan.">
+  <meta property="og:image" content="https://sohibresto.web.id/Screenshot%202026-12-16%20135603.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sohib Resto — Aplikasi Kasir Restoran Berbasis Web">
+  <meta name="twitter:description"
+    content="Kelola pesanan meja, pantau antrean dapur, dan cek omzet harian langsung dari HP atau laptop. Coba gratis 1 bulan.">
+  <meta name="twitter:image" content="https://sohibresto.web.id/Screenshot%202026-12-16%20135603.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo_sohib_resto.png">
+  <link rel="apple-touch-icon" href="logo_sohib_resto.png">
+  <meta name="theme-color" content="#007F4E">
+
+  <!-- Typography: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
+
+  <!-- =========================================================
+       BAGIAN 1: NAVBAR (STICKY)
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a class="brand" href="#top" aria-label="Sohib Resto Beranda">
+        <img class="brand__logo" src="logo_sohib_resto.png" alt="Logo Sohib Resto" width="45" height="38">
+        <span class="brand__wordmark" aria-hidden="true">
+          <span class="brand__sohib">SOHIB</span>
+          <span class="brand__resto">RESTO</span>
+        </span>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Navigasi Utama">
+        <ul class="navbar__links">
+          <li><a href="#cara-kerja">Cara Kerja</a></li>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#qa">Q&amp;A</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <a class="btn btn--outline btn--sm" href="https://member.sohibresto.web.id" target="_blank"
+          rel="noopener noreferrer">Login</a>
+        <a class="btn btn--primary btn--sm"
+          href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20tertarik%20mendaftar%20coba%20gratis%201%20bulan%20untuk%20usaha%20saya."
+          target="_blank" rel="noopener noreferrer">Coba Gratis 1 Bulan</a>
+      </div>
+
+      <button class="navbar__toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
+        aria-controls="mobileMenu">
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu__inner">
+        <nav aria-label="Navigasi Mobile">
+          <ul class="mobile-menu__links">
+            <li><a href="#cara-kerja" data-mobile-link>Cara Kerja</a></li>
+            <li><a href="#harga" data-mobile-link>Harga</a></li>
+            <li><a href="#qa" data-mobile-link>Q&amp;A</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-menu__actions">
+          <a class="btn btn--primary btn--full"
+            href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20tertarik%20mendaftar%20coba%20gratis%201%20bulan%20untuk%20usaha%20saya."
+            target="_blank" rel="noopener noreferrer" data-mobile-link>Coba Gratis 1 Bulan</a>
+          <a class="btn btn--outline btn--full" href="https://member.sohibresto.web.id" target="_blank"
+            rel="noopener noreferrer" data-mobile-link>Login Member</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- =========================================================
+         BAGIAN 2: HERO SECTION (PUTIH)
+         ========================================================= -->
+    <section class="section hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Aplikasi Kasir Restoran Berbasis Web</p>
+          <h1 class="hero__title">Kasir, Dapur, dan Laporan Penjualan dalam Satu Alur Sederhana.</h1>
+          <p class="hero__subtitle">
+            Kelola pesanan meja, pantau antrean dapur, dan cek omzet harian langsung dari HP atau laptop. Dirancang
+            ringan untuk warung, kafe, dan restoran agar langsung rapi tanpa ribet.
+          </p>
+
+          <div class="hero__cta-group">
+            <a class="btn btn--primary btn--lg btn--with-arrow"
+              href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20tertarik%20mendaftar%20coba%20gratis%201%20bulan%20untuk%20usaha%20saya."
+              target="_blank" rel="noopener noreferrer">
+              <span>Coba Gratis 1 Bulan</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#cara-kerja">
+              Lihat Cara Kerja
+            </a>
+          </div>
+
+          <p class="hero__micro">
+            <span>Tanpa instal aplikasi</span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <span>Tidak butuh alat kasir mahal</span>
+            <span class="dot" aria-hidden="true">&bull;</span>
+            <span>Bisa langsung dipakai</span>
+          </p>
+        </div>
+
+        <div class="hero__media">
+          <div class="hero__stage">
+            <!-- Hero Desktop Preview -->
+            <div class="showcase-view is-active" data-preview-panel="hero" data-view-id="hero-desktop">
+              <figure class="device-frame device-frame--browser">
+                <div class="device-frame__bar" aria-hidden="true">
+                  <div class="device-frame__dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="device-frame__url">member.sohibresto.web.id</div>
+                </div>
+                <button class="screenshot-trigger" type="button"
+                  data-lightbox-src="Screenshot%202026-12-16%20135603.png"
+                  data-lightbox-alt="Tampilan layar kasir Sohib Resto di desktop dengan daftar menu dan keranjang pesanan"
+                  data-lightbox-caption="Tampilan Kasir Desktop — Pilih menu, atur Dine-in/Takeaway, simpan open-bill, atau proses bayar langsung."
+                  aria-label="Perbesar screenshot tampilan kasir desktop">
+                  <img src="Screenshot%202026-12-16%20135603.png"
+                    alt="Tampilan layar kasir Sohib Resto di desktop dengan daftar menu dan keranjang pesanan"
+                    width="1918" height="883" fetchpriority="high">
+                  <span class="zoom-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Perbesar
+                  </span>
+                </button>
+              </figure>
+            </div>
+
+            <!-- Hero Mobile Preview -->
+            <div class="showcase-view" data-preview-panel="hero" data-view-id="hero-mobile" hidden>
+              <figure class="device-frame device-frame--phone">
+                <div class="device-frame__phone-top" aria-hidden="true">
+                  <span class="device-frame__notch"></span>
+                </div>
+                <button class="screenshot-trigger" type="button"
+                  data-lightbox-src="Screenshot_20261216_095303_Chrome.jpg"
+                  data-lightbox-alt="Tampilan layar kasir Sohib Resto di browser HP"
+                  data-lightbox-caption="Tampilan Kasir di HP — Cukup buka di browser HP, catat pesanan langsung dari meja pelanggan."
+                  aria-label="Perbesar screenshot tampilan kasir di HP">
+                  <img src="Screenshot_20261216_095303_Chrome.jpg" alt="Tampilan layar kasir Sohib Resto di browser HP"
+                    width="720" height="1353" loading="lazy">
+                  <span class="zoom-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Perbesar
+                  </span>
+                </button>
+              </figure>
+            </div>
+          </div>
+
+          <div class="preview-toolbar">
+            <div class="preview-switcher" role="group" aria-label="Pilih tampilan perangkat">
+              <button class="preview-pill is-active" type="button" data-preview-btn="hero"
+                data-target-view="hero-desktop" aria-pressed="true">
+                Tampilan Desktop
+              </button>
+              <button class="preview-pill" type="button" data-preview-btn="hero" data-target-view="hero-mobile"
+                aria-pressed="false">
+                Tampilan HP
+              </button>
+            </div>
+            <span class="preview-tip">Klik gambar untuk memperbesar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 3: MASALAH OPERASIONAL (ABU-ABU LEMBUT)
+         ========================================================= -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Kendala Harian yang Sering Menghambat Operasional Restoran</h2>
+        </div>
+
+        <div class="cards-grid cards-grid--3">
+          <article class="card card--problem" data-reveal data-reveal-delay="0">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                <path d="M8 7h8" />
+                <path d="M8 11h8" />
+                <path d="M8 15h5" />
+              </svg>
+            </div>
+            <h3 class="card__title">Hitung Nota Manual Rawan Selisih</h3>
+            <p class="card__text">
+              Saat jam ramai, menjumlahkan bon kertas secara manual—apalagi jika ada revisi pesanan—bikin kasir
+              kewalahan dan berisiko salah tagih.
+            </p>
+          </article>
+
+          <article class="card card--problem" data-reveal data-reveal-delay="80">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <line x1="9" y1="9" x2="15" y2="9" />
+                <line x1="9" y1="13" x2="13" y2="13" />
+              </svg>
+            </div>
+            <h3 class="card__title">Kasir dan Dapur Miskomunikasi</h3>
+            <p class="card__text">
+              Staf harus bolak-balik mengecek pesanan mana yang belum dimasak dan mana yang sudah siap diantar.
+            </p>
+          </article>
+
+          <article class="card card--problem" data-reveal data-reveal-delay="160">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="18" x2="12" y2="21" />
+                <path d="M9 11l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="card__title">Khawatir Ribet Memulai Sistem Digital</h3>
+            <p class="card__text">
+              Banyak pemilik usaha menunda pakai sistem kasir karena mengira butuh alat mahal, instalasi rumit, dan
+              waktu adaptasi staf yang lama.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 4: ALUR KERJA 3 PERAN (PUTIH)
+         ========================================================= -->
+    <section class="section" id="cara-kerja">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Satu Sistem, Tiga Peran yang Saling Terhubung</h2>
+          <p class="section-subtitle">
+            Setiap staf hanya melihat tampilan sesuai tugasnya—lebih fokus dan minim kesalahan.
+          </p>
+        </div>
+
+        <div class="role-tabs" role="tablist" aria-label="Pilih peran pengguna Sohib Resto" data-reveal>
+          <button class="role-tab is-active" id="tab-kasir" type="button" role="tab" aria-selected="true"
+            aria-controls="panel-kasir" tabindex="0">
+            <span class="role-tab__num">1.</span> Kasir
+          </button>
+          <button class="role-tab" id="tab-dapur" type="button" role="tab" aria-selected="false"
+            aria-controls="panel-dapur" tabindex="-1">
+            <span class="role-tab__num">2.</span> Dapur
+          </button>
+          <button class="role-tab" id="tab-owner" type="button" role="tab" aria-selected="false"
+            aria-controls="panel-owner" tabindex="-1">
+            <span class="role-tab__num">3.</span> Owner
+          </button>
+        </div>
+
+        <!-- TAB PANEL 1: KASIR & PELAYAN -->
+        <div class="role-panel is-active" id="panel-kasir" role="tabpanel" aria-labelledby="tab-kasir" data-reveal>
+          <div class="role-panel__grid">
+            <div class="role-panel__info">
+              <span class="role-label">Peran 1 &mdash; Kasir &amp; Pelayan</span>
+              <h3 class="role-panel__title">Input Pesanan Cepat dari Meja atau Konter</h3>
+              <p class="role-panel__desc">
+                Catat pesanan pelanggan langsung lewat HP atau tablet. Mendukung transaksi bayar langsung
+                (<em>pay-now</em>) maupun tagihan terbuka (<em>open-bill</em>) bagi pelanggan yang makan di tempat dan
+                menambah pesanan.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Pilih menu &amp; tambah catatan pesanan</span>
+                </li>
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Tambah item di meja aktif</span>
+                </li>
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Proses pembayaran cepat dan jelas</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="role-panel__media">
+              <!-- Kasir View 1: Pesanan Aktif (Open-Bill) -->
+              <div class="showcase-view is-active" data-preview-panel="kasir" data-view-id="kasir-openbill">
+                <figure class="device-frame device-frame--browser">
+                  <div class="device-frame__bar" aria-hidden="true">
+                    <div class="device-frame__dots"><span></span><span></span><span></span></div>
+                    <div class="device-frame__url">Kasir &mdash; Pesanan Aktif (Open Bill)</div>
+                  </div>
+                  <button class="screenshot-trigger" type="button"
+                    data-lightbox-src="Screenshot%202026-12-16%20135750.png"
+                    data-lightbox-alt="Layar Kasir Pesanan Aktif Open Bill di Sohib Resto"
+                    data-lightbox-caption="Pesanan Aktif (Open-Bill) — Pantau tagihan meja, lihat item yang sudah dihidangkan dapur, tambah pesanan, dan selesaikan pembayaran."
+                    aria-label="Perbesar screenshot layar Pesanan Aktif kasir">
+                    <img src="Screenshot%202026-12-16%20135750.png"
+                      alt="Layar Kasir Pesanan Aktif Open Bill di Sohib Resto" width="1918" height="882" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Perbesar
+                    </span>
+                  </button>
+                </figure>
+              </div>
+
+              <!-- Kasir View 2: Input Menu -->
+              <div class="showcase-view" data-preview-panel="kasir" data-view-id="kasir-menu" hidden>
+                <figure class="device-frame device-frame--browser">
+                  <div class="device-frame__bar" aria-hidden="true">
+                    <div class="device-frame__dots"><span></span><span></span><span></span></div>
+                    <div class="device-frame__url">Kasir &mdash; Input Pesanan &amp; Keranjang</div>
+                  </div>
+                  <button class="screenshot-trigger" type="button"
+                    data-lightbox-src="Screenshot%202026-12-16%20135603.png"
+                    data-lightbox-alt="Layar Kasir Input Pesanan Menu di Sohib Resto"
+                    data-lightbox-caption="Input Pesanan Cepat — Cari menu, tambahkan catatan khusus per item, lalu simpan open-bill atau bayar langsung."
+                    aria-label="Perbesar screenshot layar Input Pesanan kasir">
+                    <img src="Screenshot%202026-12-16%20135603.png" alt="Layar Kasir Input Pesanan Menu di Sohib Resto"
+                      width="1918" height="883" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Perbesar
+                    </span>
+                  </button>
+                </figure>
+              </div>
+
+              <!-- Kasir View 3: Mobile HP -->
+              <div class="showcase-view" data-preview-panel="kasir" data-view-id="kasir-mobile" hidden>
+                <figure class="device-frame device-frame--phone">
+                  <div class="device-frame__phone-top" aria-hidden="true">
+                    <span class="device-frame__notch"></span>
+                  </div>
+                  <button class="screenshot-trigger" type="button"
+                    data-lightbox-src="Screenshot_20261216_095303_Chrome.jpg"
+                    data-lightbox-alt="Tampilan Kasir Sohib Resto di HP"
+                    data-lightbox-caption="Kasir di Browser HP — Pelayan bisa mencatat pesanan langsung di sebelah meja pelanggan."
+                    aria-label="Perbesar screenshot tampilan kasir di HP">
+                    <img src="Screenshot_20261216_095303_Chrome.jpg" alt="Tampilan Kasir Sohib Resto di HP" width="720"
+                      height="1353" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Perbesar
+                    </span>
+                  </button>
+                </figure>
+              </div>
+
+              <div class="preview-toolbar">
+                <div class="preview-switcher" role="group" aria-label="Pilih tampilan layar Kasir">
+                  <button class="preview-pill is-active" type="button" data-preview-btn="kasir"
+                    data-target-view="kasir-openbill" aria-pressed="true">Pesanan Aktif</button>
+                  <button class="preview-pill" type="button" data-preview-btn="kasir" data-target-view="kasir-menu"
+                    aria-pressed="false">Input Menu</button>
+                  <button class="preview-pill" type="button" data-preview-btn="kasir" data-target-view="kasir-mobile"
+                    aria-pressed="false">Versi HP</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: DAPUR -->
+        <div class="role-panel" id="panel-dapur" role="tabpanel" aria-labelledby="tab-dapur" hidden>
+          <div class="role-panel__grid">
+            <div class="role-panel__info">
+              <span class="role-label">Peran 2 &mdash; Dapur</span>
+              <h3 class="role-panel__title">Antrean Pesanan Jelas dan Rapi</h3>
+              <p class="role-panel__desc">
+                Begitu kasir mencatat pesanan, daftar menu langsung tampil di layar dapur. Staf dapur cukup menandai
+                pesanan yang sudah disiapkan agar kasir serta owner bisa memantau progresnya secara langsung.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Daftar pesanan masuk otomatis</span>
+                </li>
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Tandai status selesai sekali sentuh</span>
+                </li>
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Tampilan fokus ke pesanan tanpa info harga</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="role-panel__media">
+              <figure class="device-frame device-frame--browser">
+                <div class="device-frame__bar" aria-hidden="true">
+                  <div class="device-frame__dots"><span></span><span></span><span></span></div>
+                  <div class="device-frame__url">Dapur &mdash; Layar Antrean Pesanan</div>
+                </div>
+                <button class="screenshot-trigger" type="button"
+                  data-lightbox-src="Screenshot%202026-12-16%20140249.png"
+                  data-lightbox-alt="Layar Dapur Sohib Resto menampilkan antrean pesanan masuk tanpa harga"
+                  data-lightbox-caption="Layar Dapur — Pesanan masuk otomatis, centang item per menu atau tekan Hidangkan Semua, bebas distraksi harga."
+                  aria-label="Perbesar screenshot layar Dapur">
+                  <img src="Screenshot%202026-12-16%20140249.png"
+                    alt="Layar Dapur Sohib Resto menampilkan antrean pesanan masuk tanpa harga" width="1918"
+                    height="883" loading="lazy">
+                  <span class="zoom-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <line x1="11" y1="8" x2="11" y2="14" />
+                      <line x1="8" y1="11" x2="14" y2="11" />
+                    </svg>
+                    Perbesar
+                  </span>
+                </button>
+              </figure>
+              <div class="preview-toolbar preview-toolbar--end">
+                <span class="preview-tip">Klik gambar untuk memperbesar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: OWNER (ADMIN) -->
+        <div class="role-panel" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner" hidden>
+          <div class="role-panel__grid">
+            <div class="role-panel__info">
+              <span class="role-label">Peran 3 &mdash; Owner (Admin)</span>
+              <h3 class="role-panel__title">Pantau Operasional dan Omzet Kapan Saja</h3>
+              <p class="role-panel__desc">
+                Atur daftar menu, kelola akun staf, pantau alur pesanan yang sedang diproses dapur, hingga melihat rekap
+                penjualan harian tanpa harus selalu berada di lokasi.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Kelola menu dan harga fleksibel</span>
+                </li>
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Pantau status pesanan aktif</span>
+                </li>
+                <li>
+                  <svg class="check-list__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span>Laporan penjualan rapi dan transparan</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="role-panel__media">
+              <!-- Owner View 1: Grafik Omzet -->
+              <div class="showcase-view is-active" data-preview-panel="owner" data-view-id="owner-grafik">
+                <figure class="device-frame device-frame--browser">
+                  <div class="device-frame__bar" aria-hidden="true">
+                    <div class="device-frame__dots"><span></span><span></span><span></span></div>
+                    <div class="device-frame__url">Admin &mdash; Grafik Omzet Harian</div>
+                  </div>
+                  <button class="screenshot-trigger" type="button"
+                    data-lightbox-src="Screenshot%202026-12-16%20140041.png"
+                    data-lightbox-alt="Dashboard Owner Sohib Resto menampilkan total omzet, jumlah transaksi, dan grafik omzet harian"
+                    data-lightbox-caption="Ringkasan &amp; Grafik Omzet — Pantau total omzet, jumlah transaksi, rata-rata belanja, dan tren harian secara otomatis."
+                    aria-label="Perbesar screenshot grafik omzet Owner">
+                    <img src="Screenshot%202026-12-16%20140041.png"
+                      alt="Dashboard Owner Sohib Resto menampilkan total omzet, jumlah transaksi, dan grafik omzet harian"
+                      width="1918" height="888" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Perbesar
+                    </span>
+                  </button>
+                </figure>
+              </div>
+
+              <!-- Owner View 2: Detail Omzet Harian -->
+              <div class="showcase-view" data-preview-panel="owner" data-view-id="owner-detail" hidden>
+                <figure class="device-frame device-frame--browser">
+                  <div class="device-frame__bar" aria-hidden="true">
+                    <div class="device-frame__dots"><span></span><span></span><span></span></div>
+                    <div class="device-frame__url">Admin &mdash; Detail Omzet Harian</div>
+                  </div>
+                  <button class="screenshot-trigger" type="button"
+                    data-lightbox-src="Screenshot%202026-12-16%20140131.png"
+                    data-lightbox-alt="Tabel rincian omzet harian tunai dan non-tunai di Sohib Resto"
+                    data-lightbox-caption="Detail Omzet Harian — Rekap transaksi tunai dan non-tunai per tanggal, mudah diperiksa kapan saja."
+                    aria-label="Perbesar screenshot detail omzet harian Owner">
+                    <img src="Screenshot%202026-12-16%20140131.png"
+                      alt="Tabel rincian omzet harian tunai dan non-tunai di Sohib Resto" width="1918" height="885"
+                      loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Perbesar
+                    </span>
+                  </button>
+                </figure>
+              </div>
+
+              <!-- Owner View 3: Kelola Menu & Kategori -->
+              <div class="showcase-view" data-preview-panel="owner" data-view-id="owner-menu" hidden>
+                <figure class="device-frame device-frame--browser">
+                  <div class="device-frame__bar" aria-hidden="true">
+                    <div class="device-frame__dots"><span></span><span></span><span></span></div>
+                    <div class="device-frame__url">Admin &mdash; Kelola Menu &amp; Kategori</div>
+                  </div>
+                  <button class="screenshot-trigger" type="button"
+                    data-lightbox-src="Screenshot%202026-12-16%20135940.png"
+                    data-lightbox-alt="Halaman Kelola Menu dan Kategori di Sohib Resto"
+                    data-lightbox-caption="Kelola Menu &amp; Kategori — Ubah harga, atur kategori, dan nonaktifkan menu yang habis dalam sekali klik."
+                    aria-label="Perbesar screenshot halaman Kelola Menu Owner">
+                    <img src="Screenshot%202026-12-16%20135940.png"
+                      alt="Halaman Kelola Menu dan Kategori di Sohib Resto" width="1918" height="883" loading="lazy">
+                    <span class="zoom-hint" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        <line x1="11" y1="8" x2="11" y2="14" />
+                        <line x1="8" y1="11" x2="14" y2="11" />
+                      </svg>
+                      Perbesar
+                    </span>
+                  </button>
+                </figure>
+              </div>
+
+              <div class="preview-toolbar">
+                <div class="preview-switcher" role="group" aria-label="Pilih tampilan layar Owner">
+                  <button class="preview-pill is-active" type="button" data-preview-btn="owner"
+                    data-target-view="owner-grafik" aria-pressed="true">Grafik Omzet</button>
+                  <button class="preview-pill" type="button" data-preview-btn="owner" data-target-view="owner-detail"
+                    aria-pressed="false">Detail Harian</button>
+                  <button class="preview-pill" type="button" data-preview-btn="owner" data-target-view="owner-menu"
+                    aria-pressed="false">Kelola Menu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 5: HARGA & SKEMA LANGGANAN (ABU-ABU LEMBUT)
+         ========================================================= -->
+    <section class="section section--tinted" id="harga">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Harga Sederhana, Tanpa Biaya Tersembunyi</h2>
+          <p class="section-subtitle">
+            Nikmati seluruh fitur <strong>gratis selama 1 bulan penuh</strong> sebelum memutuskan berlangganan.
+          </p>
+        </div>
+
+        <div class="pricing-wrap">
+          <div class="pricing-grid">
+            <!-- Kartu 1: Bulanan -->
+            <article class="pricing-card" data-reveal data-reveal-delay="0">
+              <div class="pricing-card__top">
+                <span class="pricing-tag">Fleksibel</span>
+                <h3 class="pricing-card__name">Paket Bulanan</h3>
+              </div>
+
+              <div class="pricing-card__price">
+                <span class="pricing-card__amount">Rp150.000</span>
+                <span class="pricing-card__period">/ bulan</span>
+              </div>
+
+              <p class="pricing-card__desc">
+                Cocok untuk mulai bertahap. Akses penuh seluruh fitur.
+              </p>
+
+              <a class="btn btn--outline btn--full btn--lg"
+                href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20mau%20daftar%20coba%20gratis%201%20bulan%20(rencana%20paket%20Bulanan)."
+                target="_blank" rel="noopener noreferrer">
+                Mulai Gratis 1 Bulan
+              </a>
+            </article>
+
+            <!-- Kartu 2: Tahunan (Highlight) -->
+            <article class="pricing-card pricing-card--featured" data-reveal data-reveal-delay="90">
+              <div class="pricing-card__top">
+                <span class="pricing-tag pricing-tag--brand">Hemat Rp300.000</span>
+                <h3 class="pricing-card__name">Paket Tahunan</h3>
+              </div>
+
+              <div class="pricing-card__price">
+                <span class="pricing-card__amount">Rp1.500.000</span>
+                <span class="pricing-card__period">/ tahun</span>
+              </div>
+
+              <p class="pricing-card__desc">
+                Setara Rp125.000 / bulan. Akses penuh seluruh fitur.
+              </p>
+
+              <a class="btn btn--primary btn--full btn--lg btn--with-arrow"
+                href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20mau%20daftar%20coba%20gratis%201%20bulan%20(rencana%20paket%20Tahunan)."
+                target="_blank" rel="noopener noreferrer">
+                <span>Mulai Gratis 1 Bulan</span>
+                <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <p class="pricing-note" data-reveal>
+            Keterangan masa aktif: Uji coba gratis 1 bulan dan paket bulanan berlaku selama 31 hari penuh; paket tahunan
+            berlaku selama 372 hari penuh. Tidak ada tagihan otomatis setelah masa uji coba berakhir.
+          </p>
+
+          <div class="custom-banner" data-reveal>
+            <p class="custom-banner__text">
+              <strong>Punya alur restoran yang lebih khusus?</strong> Kami juga melayani penyesuaian fitur khusus
+              (<em>custom</em>) sesuai kebutuhan operasional usaha Anda.
+            </p>
+            <a class="btn btn--outline"
+              href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20ingin%20konsultasi%20kebutuhan%20fitur%20custom%20untuk%20restoran%20saya."
+              target="_blank" rel="noopener noreferrer">
+              Diskusi via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 6: Q&A (ACCORDION RINGAN — PUTIH)
+         ========================================================= -->
+    <section class="section" id="qa">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title">Tanya Jawab (Q&amp;A)</h2>
+        </div>
+
+        <div class="qa-list" data-reveal>
+          <details class="qa-item">
+            <summary class="qa-item__question">
+              <span>Apakah saya harus membeli mesin kasir khusus?</span>
+              <svg class="qa-item__chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="qa-item__answer">
+              <p>Tidak perlu. Sohib Resto berjalan lewat browser sehingga bisa langsung digunakan di HP, tablet, atau
+                laptop yang sudah Anda miliki.</p>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary class="qa-item__question">
+              <span>Bagaimana cara mendaftar uji coba gratis 1 bulan?</span>
+              <svg class="qa-item__chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="qa-item__answer">
+              <p>Klik tombol <em>Coba Gratis 1 Bulan</em> untuk terhubung ke WhatsApp admin kami. Setelah data dasar
+                restoran Anda kami bantu daftarkan, akun langsung aktif dan bisa dipakai penuh selama 1 bulan (31 hari).
+              </p>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary class="qa-item__question">
+              <span>Apakah ada biaya otomatis setelah masa gratis berakhir?</span>
+              <svg class="qa-item__chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="qa-item__answer">
+              <p>Tidak ada. Perpanjangan dilakukan secara manual dan transparan hanya jika Anda merasa Sohib Resto cocok
+                untuk usaha Anda.</p>
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary class="qa-item__question">
+              <span>Apakah saya bisa memisahkan akun untuk kasir dan dapur?</span>
+              <svg class="qa-item__chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="qa-item__answer">
+              <p>Ya. Anda dapat membuat akses terpisah untuk peran Owner, Kasir, dan Dapur sesuai kebutuhan operasional
+                harian restoran Anda.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAGIAN 7: CTA PENUTUP (DARK BRAND SLATE)
+         ========================================================= -->
+    <section class="section final-cta-section">
+      <div class="container">
+        <div class="final-cta" data-reveal>
+          <div class="final-cta__content">
+            <h2 class="final-cta__title">Siap Merapikan Kasir dan Dapur Restoran Anda?</h2>
+            <p class="final-cta__subtitle">
+              Coba gratis selama 1 bulan tanpa komitmen, atau tanya-tanya dulu bersama tim kami lewat WhatsApp.
+            </p>
+            <ul class="final-cta__points">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Gratis penuh 31 hari</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Dibantu setup via WhatsApp</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Tanpa tagihan otomatis</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="final-cta__panel">
+            <a class="btn btn--primary btn--lg btn--full btn--with-arrow"
+              href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20tertarik%20mendaftar%20coba%20gratis%201%20bulan%20untuk%20usaha%20saya."
+              target="_blank" rel="noopener noreferrer">
+              <span>Coba Gratis 1 Bulan</span>
+              <svg class="btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <p class="final-cta__caption">Langsung terhubung ke admin Sohib Resto di WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER RINGKAS
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="Sohib Resto Beranda">
+            <img class="brand__logo" src="logo_sohib_resto.png" alt="Logo Sohib Resto" width="42" height="36">
+            <span class="brand__wordmark" aria-hidden="true">
+              <span class="brand__sohib">SOHIB</span>
+              <span class="brand__resto">RESTO</span>
+            </span>
+          </a>
+          <p class="footer__desc">
+            Aplikasi kasir restoran sederhana untuk UMKM Indonesia.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Tautan Cepat</h3>
+          <ul class="footer__links">
+            <li><a href="#cara-kerja">Cara Kerja</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#qa">Q&amp;A</a></li>
+            <li><a href="https://member.sohibresto.web.id" target="_blank" rel="noopener noreferrer">Login Member</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__heading">Kontak</h3>
+          <ul class="footer__contacts">
+            <li>
+              <a class="contact-link"
+                href="https://wa.me/6289512482772?text=Halo%20admin%20Sohib%20Resto%2C%20saya%20ingin%20bertanya%20lebih%20lanjut%20tentang%20aplikasi%20kasir%20Sohib%20Resto."
+                target="_blank" rel="noopener noreferrer">
+                <span class="contact-link__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    <path
+                      d="M9.5 9.2c.2-.4.5-.5.8-.3l1 .6c.2.2.3.5.2.8l-.4.8c.5.9 1.2 1.6 2.1 2.1l.8-.4c.3-.1.6 0 .8.2l.6 1c.2.3.1.6-.3.8-.8.5-1.9.5-3.1-.1-1.4-.7-2.6-1.9-3.3-3.3-.6-1.2-.6-2.3-.1-3.1z" />
+                  </svg>
+                </span>
+                <span class="contact-link__body">
+                  <span class="contact-link__label">WhatsApp</span>
+                  <span class="contact-link__value">0895-1248-2772</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link" href="https://instagram.com/sohibresto" target="_blank" rel="noopener noreferrer">
+                <span class="contact-link__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="contact-link__body">
+                  <span class="contact-link__label">Instagram</span>
+                  <span class="contact-link__value">@sohibresto</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Sohib Resto. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL FOR SCREENSHOTS
+       ========================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog">
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Tutup pratinjau gambar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="lightbox__body">
+        <img class="lightbox__image" id="lightboxImage" src="" alt="">
+      </div>
+      <p class="lightbox__caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
